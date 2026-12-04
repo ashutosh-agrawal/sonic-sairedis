@@ -1232,7 +1232,7 @@ TEST(FlexCounter, managerRemoveCounters)
     swss::Table countersTable(&pipeline, COUNTERS_TABLE, false);
 
     {
-        FlexCounterManager manager(sai, "COUNTERS_DB", "");
+        FlexCounterManager manager(sai, "COUNTERS_DB", "", /*isTcpConn=*/false, /*authenticate=*/false);
 
         std::vector<swss::FieldValueTuple> groupValues;
         groupValues.emplace_back(POLL_INTERVAL_FIELD, "100");
